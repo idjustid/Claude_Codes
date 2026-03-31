@@ -1,0 +1,106 @@
+{
+  "fetched_at": "2026-03-31T06:01:03.161767+00:00",
+  "count": 10,
+  "stories": [
+    {
+      "id": "abd451e1060c815f",
+      "title": "Deep Research of Deep Research: From Transformer to Agent, From AI to AI for Science",
+      "url": "https://arxiv.org/abs/2603.28361",
+      "summary": "arXiv:2603.28361v1 Announce Type: new Abstract: With the advancement of large language models (LLMs) in their knowledge base and reasoning capabilities, their interactive modalities have evolved from pure text to multimodality and further to agentic tool use. Consequently, their applications have broadened from question answering to AI assistants and now to general-purpose agents. Deep research (DR) represents a prototypical vertical application for general-purpose agents, which represents an id",
+      "source_name": "ArXiv AI",
+      "source_weight": 0.9,
+      "category": "research",
+      "published_at": "2026-03-31T04:00:00+00:00"
+    },
+    {
+      "id": "ffdf15df4120b3df",
+      "title": "From Pixels to BFS: High Maze Accuracy Does Not Imply Visual Planning",
+      "url": "https://arxiv.org/abs/2603.26839",
+      "summary": "arXiv:2603.26839v1 Announce Type: new Abstract: How do multimodal models solve visual spatial tasks -- through genuine planning, or through brute-force search in token space? We introduce \\textsc{MazeBench}, a benchmark of 110 procedurally generated maze images across nine controlled groups, and evaluate 16 model configurations from OpenAI, Anthropic, Google, and Alibaba. GPT-5.4 solves 91\\% and Gemini 3.1 Pro 79\\%, but these scores are misleading: models typically translate images into text gri",
+      "source_name": "ArXiv ML",
+      "source_weight": 0.9,
+      "category": "research",
+      "published_at": "2026-03-31T04:00:00+00:00"
+    },
+    {
+      "id": "783944b6adc11a2a",
+      "title": "When Verification Hurts: Asymmetric Effects of Multi-Agent Feedback in Logic Proof Tutoring",
+      "url": "https://arxiv.org/abs/2603.27076",
+      "summary": "arXiv:2603.27076v1 Announce Type: new Abstract: Large language models (LLMs) are increasingly used for automated tutoring, but their reliability in structured symbolic domains remains unclear. We study step-level feedback for propositional logic proofs, which require precise symbolic reasoning aligned with a learner's current proof state. We introduce a knowledge-graph-grounded benchmark of 516 unique proof states with step-level annotations and difficulty metrics. Unlike prior tutoring evaluati",
+      "source_name": "ArXiv AI",
+      "source_weight": 0.9,
+      "category": "research",
+      "published_at": "2026-03-31T04:00:00+00:00"
+    },
+    {
+      "id": "1fde4c6a684e9de4",
+      "title": "CARV: A Diagnostic Benchmark for Compositional Analogical Reasoning in Multimodal LLMs",
+      "url": "https://arxiv.org/abs/2603.27958",
+      "summary": "arXiv:2603.27958v1 Announce Type: new Abstract: Analogical reasoning tests a fundamental aspect of human cognition: mapping the relation from one pair of objects to another. Existing evaluations of this ability in multimodal large language models (MLLMs) overlook the ability to compose rules from multiple sources, a critical component of higher-order intelligence. To close this gap, we introduce CARV (Compositional Analogical Reasoning in Vision), a novel task together with a 5,500-sample datase",
+      "source_name": "ArXiv AI",
+      "source_weight": 0.9,
+      "category": "research",
+      "published_at": "2026-03-31T04:00:00+00:00"
+    },
+    {
+      "id": "3fce16f45c4f5877",
+      "title": "Not Search, But Scan: Benchmarking MLLMs on Scan-Oriented Academic Paper Reasoning",
+      "url": "https://arxiv.org/abs/2603.28651",
+      "summary": "arXiv:2603.28651v1 Announce Type: new Abstract: With the rapid progress of multimodal large language models (MLLMs), AI already performs well at literature retrieval and certain reasoning tasks, serving as a capable assistant to human researchers, yet it remains far from autonomous research. The fundamental reason is that current work on academic paper reasoning is largely confined to a search-oriented paradigm centered on pre-specified targets, with reasoning grounded in relevance retrieval, wh",
+      "source_name": "ArXiv AI",
+      "source_weight": 0.9,
+      "category": "research",
+      "published_at": "2026-03-31T04:00:00+00:00"
+    },
+    {
+      "id": "41d4757e8c0ba593",
+      "title": "Can AI be a Teaching Partner? Evaluating ChatGPT, Gemini, and DeepSeek across Three Teaching Strategies",
+      "url": "https://arxiv.org/abs/2603.26673",
+      "summary": "arXiv:2603.26673v1 Announce Type: cross Abstract: There are growing promises that Large Language Models (LLMs) can support students' learning by providing explanations, feedback, and guidance. However, despite their rapid adoption and widespread attention, there is still limited empirical evidence regarding the pedagogical skills of LLMs. This article presents a comparative study of popular LLMs, namely, ChatGPT, DeepSeek, and Gemini, acting as teaching agents. An evaluation protocol was develop",
+      "source_name": "ArXiv AI",
+      "source_weight": 0.9,
+      "category": "research",
+      "published_at": "2026-03-31T04:00:00+00:00"
+    },
+    {
+      "id": "29b266370f5c19f4",
+      "title": "Learning to Focus and Precise Cropping: A Reinforcement Learning Framework with Information Gaps and Grounding Loss for MLLMs",
+      "url": "https://arxiv.org/abs/2603.27494",
+      "summary": "arXiv:2603.27494v1 Announce Type: cross Abstract: To enhance the perception and reasoning capabilities of multimodal large language models in complex visual scenes, recent research has introduced agent-based workflows. In these works, MLLMs autonomously utilize image cropping tool to analyze regions of interest for question answering. While existing training strategies, such as those employing supervised fine-tuning and reinforcement learning, have made significant progress, our empirical analys",
+      "source_name": "ArXiv AI",
+      "source_weight": 0.9,
+      "category": "research",
+      "published_at": "2026-03-31T04:00:00+00:00"
+    },
+    {
+      "id": "67b38e8bda8d1ff2",
+      "title": "BRIDGE: Benchmarking Large Language Models for Understanding Real-world Clinical Practice Text",
+      "url": "https://arxiv.org/abs/2504.19467",
+      "summary": "arXiv:2504.19467v4 Announce Type: replace-cross Abstract: Large language models (LLMs) hold great promise for medical applications and are evolving rapidly, with new models being released at an accelerated pace. However, benchmarking on large-scale real-world data such as electronic health records (EHRs) is critical, as clinical decisions are directly informed by these sources, yet current evaluations remain limited. Most existing benchmarks rely on medical exam-style questions or PubMed-derived",
+      "source_name": "ArXiv AI",
+      "source_weight": 0.9,
+      "category": "research",
+      "published_at": "2026-03-31T04:00:00+00:00"
+    },
+    {
+      "id": "5b71091400dcdc9e",
+      "title": "Does Tone Change the Answer? Evaluating Prompt Politeness Effects on Modern LLMs: GPT, Gemini, and LLaMA",
+      "url": "https://arxiv.org/abs/2512.12812",
+      "summary": "arXiv:2512.12812v2 Announce Type: replace-cross Abstract: Prompt engineering has emerged as a critical factor influencing large language model (LLM) performance, yet the impact of pragmatic elements such as linguistic tone and politeness remains underexplored, particularly across different model families. In this work, we propose a systematic evaluation framework to examine how interaction tone affects model accuracy and apply it to three recently released and widely available LLMs: GPT-4o mini ",
+      "source_name": "ArXiv AI",
+      "source_weight": 0.9,
+      "category": "research",
+      "published_at": "2026-03-31T04:00:00+00:00"
+    },
+    {
+      "id": "6481a663895034b5",
+      "title": "NarrativeTrack: Evaluating Entity-Centric Reasoning for Narrative Understanding",
+      "url": "https://arxiv.org/abs/2601.01095",
+      "summary": "arXiv:2601.01095v2 Announce Type: replace-cross Abstract: Multimodal large language models (MLLMs) have achieved impressive progress in vision-language reasoning, yet their ability to understand temporally unfolding narratives in videos remains underexplored. True narrative understanding requires grounding who is doing what, when, and where, maintaining coherent entity representations across dynamic visual and temporal contexts. We introduce NarrativeTrack, the first benchmark to evaluate narrat",
+      "source_name": "ArXiv ML",
+      "source_weight": 0.9,
+      "category": "research",
+      "published_at": "2026-03-31T04:00:00+00:00"
+    }
+  ]
+}
