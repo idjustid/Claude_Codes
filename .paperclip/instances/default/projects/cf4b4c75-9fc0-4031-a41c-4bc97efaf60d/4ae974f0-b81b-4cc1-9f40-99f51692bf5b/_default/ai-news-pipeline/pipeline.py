@@ -202,7 +202,18 @@ def main():
     if args.script_only:
         sp = args.from_stories or _latest_file(output_dir, "stories_*.json")
         logger.info(f"Using stories: {sp}")
-        run_script(sp, output_dir, fmt=args.script_format)
+        fmt = args.script_format
+        if fmt == "breaking":
+            with open(sp) as _f:
+                _data = json.load(_f)
+            _stories = _data.get("stories", [])
+            research_count = sum(1 for s in _stories if s.get("category") == "research")
+            if _stories and research_count / len(_stories) > 0.6:
+                fmt = "weekly_brief"
+                logger.info(
+                    f"Auto-selected format 'weekly_brief' ({research_count}/{len(_stories)} stories are research)"
+                )
+        run_script(sp, output_dir, fmt=fmt)
         return
 
     # --- Video-only (from existing script) ---
@@ -229,7 +240,19 @@ def main():
     if args.from_stories:
         stories_path = args.from_stories
 
-    script_path = run_script(stories_path, output_dir, fmt=args.script_format)
+    fmt = args.script_format
+    if fmt == "breaking":
+        with open(stories_path) as _f:
+            _data = json.load(_f)
+        _stories = _data.get("stories", [])
+        research_count = sum(1 for s in _stories if s.get("category") == "research")
+        if _stories and research_count / len(_stories) > 0.6:
+            fmt = "weekly_brief"
+            logger.info(
+                f"Auto-selected format 'weekly_brief' ({research_count}/{len(_stories)} stories are research)"
+            )
+
+    script_path = run_script(stories_path, output_dir, fmt=fmt)
 
     if args.from_script:
         script_path = args.from_script

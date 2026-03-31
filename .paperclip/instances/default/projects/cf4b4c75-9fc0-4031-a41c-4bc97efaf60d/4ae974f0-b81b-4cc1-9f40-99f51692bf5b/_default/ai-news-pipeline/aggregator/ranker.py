@@ -21,10 +21,14 @@ def keyword_boost(story: Dict) -> float:
     return min(1.5, 1.0 + matches * 0.05)
 
 
-def select_top(stories: List[Dict], n: int = 10) -> List[Dict]:
+def select_top(stories: List[Dict], n: int = 10, max_per_source: int = 3) -> List[Dict]:
     """
     Re-score stories with keyword boost and return top N.
     Stories are expected to already be pre-sorted by fetch score.
+
+    max_per_source caps how many stories from any single source can appear in
+    the final list — prevents high-volume feeds (e.g. ArXiv) from crowding out
+    lower-frequency industry sources.
     """
     scored = []
     for story in stories:
@@ -33,5 +37,16 @@ def select_top(stories: List[Dict], n: int = 10) -> List[Dict]:
         scored.append((base_score * boost, story))
 
     scored.sort(key=lambda x: x[0], reverse=True)
-    top = [s for _, s in scored[:n]]
+
+    top = []
+    source_counts: Dict[str, int] = {}
+    for score, story in scored:
+        src = story.get("source_name", "")
+        if source_counts.get(src, 0) >= max_per_source:
+            continue
+        source_counts[src] = source_counts.get(src, 0) + 1
+        top.append(story)
+        if len(top) >= n:
+            break
+
     return top

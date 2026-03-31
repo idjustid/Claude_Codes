@@ -24,6 +24,7 @@ Tone rules:
 - Use [PAUSE] at natural breathing points (every 2-3 sentences).
 - Use [EMPHASIS: word] to mark words for vocal stress.
 - No filler phrases ("In this video we're going to…", "So basically…").
+- CTA must always end with: "Subscribe to AI Signal for your daily pulse on AI."
 """
 
 SYSTEM_PROMPT_SHORT = _BASE_SYSTEM + """
@@ -143,6 +144,7 @@ Title formula options (pick most fitting):
 - "Why [Event] Is the Biggest AI News of [Timeframe]"
 - "[Concept] Explained in [Short Time]"
 - "The AI Week in Review: [Top Story] + [N] More Must-Know Stories"
+- "[MODEL/COMPANY] Just [ACTION] — Here's What It Means"
 """
 
 
@@ -153,7 +155,7 @@ def format_stories_block(stories: List[Dict]) -> str:
         lines.append(f"Story {i}: {s['title']}")
         lines.append(f"Source: {s['source_name']}")
         if s.get("summary"):
-            lines.append(f"Summary: {s['summary'][:400]}")
+            lines.append(f"Summary: {s['summary'][:700]}")
         lines.append(f"URL: {s['url']}")
         lines.append("")
     return "\n".join(lines)
