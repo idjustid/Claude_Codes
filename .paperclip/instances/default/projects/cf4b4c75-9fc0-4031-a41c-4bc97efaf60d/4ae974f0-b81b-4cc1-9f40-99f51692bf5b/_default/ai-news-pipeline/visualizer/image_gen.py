@@ -22,13 +22,24 @@ def _build_visual_prompt(segment: Dict) -> str:
     """
     Build a DALL-E prompt for a script segment.
     Keeps it visual, cinematic, and avoids text-in-image issues.
+    Brand: AI Signal — dark navy/black base, electric blue accents.
     """
     label = segment.get("label", "")
-    text = segment.get("text", "")[:300]
+    # Support both old 'text' field and new 'script' field
+    text = (segment.get("script") or segment.get("text", ""))[:300]
+
+    # Use b_roll_notes from CMO-spec script if available
+    b_roll = segment.get("b_roll_notes", "").strip()
+    if b_roll:
+        return (
+            "Cinematic wide-angle digital art, AI Signal brand aesthetic: "
+            "deep navy/black background, electric blue glowing accents, no text or UI. "
+            f"{b_roll}. Photorealistic, high detail."
+        )
 
     base = (
-        "Cinematic wide-angle digital art, futuristic tech aesthetic, "
-        "dark background with glowing blue/purple accents, no text or UI elements. "
+        "Cinematic wide-angle digital art, AI Signal brand aesthetic: "
+        "deep navy/black background, electric blue glowing accents, no text or UI elements. "
     )
 
     if "hook" in label.lower() or "intro" in label.lower():
@@ -158,8 +169,10 @@ def generate_all_segment_images(
 
     image_map: Dict[str, str] = {}
 
-    for segment in script.get("segments", []):
-        seg_id = segment.get("id", "segment")
+    for i, segment in enumerate(script.get("segments", [])):
+        # CMO-spec scripts use 'label' as identifier; old scripts had 'id'
+        raw_id = segment.get("id") or segment.get("label", f"segment_{i}")
+        seg_id = raw_id.lower().replace(" ", "_").replace(":", "")[:40]
         img_path = str(output_dir_path / f"{seg_id}.png")
 
         success = generate_segment_image(segment, img_path, api_key=api_key)

@@ -1,15 +1,20 @@
 """
-AI News Pipeline — Orchestration Entry Point
+AI News Pipeline — Orchestration Entry Point (AI Signal channel)
 
 Usage:
-  python pipeline.py                         # Run full pipeline (fetch+script+audio+video+upload)
-  python pipeline.py --fetch-only            # Only fetch and rank stories
-  python pipeline.py --script-only           # Generate script from latest stories JSON
-  python pipeline.py --video-only            # Assemble video from latest script JSON
-  python pipeline.py --from-stories FILE     # Use existing stories JSON file
-  python pipeline.py --from-script FILE      # Use existing script JSON file
-  python pipeline.py --no-upload             # Run full pipeline but skip YouTube upload
-  python pipeline.py --no-visuals            # Skip DALL-E image generation (use fallback)
+  python pipeline.py                          # Run full pipeline (fetch+script+audio+video+upload)
+  python pipeline.py --fetch-only             # Only fetch and rank stories
+  python pipeline.py --script-only            # Generate script from latest stories JSON
+  python pipeline.py --script-only --format short        # Daily short (45-90 sec)
+  python pipeline.py --script-only --format breaking     # Breaking news (5-8 min) [default]
+  python pipeline.py --script-only --format weekly_brief # The Weekly Brief (8-12 min)
+  python pipeline.py --script-only --format deep_dive    # Deep Dive (15-20 min)
+  python pipeline.py --script-only --format tool_spotlight # Tool Spotlight (3-5 min)
+  python pipeline.py --video-only             # Assemble video from latest script JSON
+  python pipeline.py --from-stories FILE      # Use existing stories JSON file
+  python pipeline.py --from-script FILE       # Use existing script JSON file
+  python pipeline.py --no-upload              # Run full pipeline but skip YouTube upload
+  python pipeline.py --no-visuals             # Skip DALL-E image generation (use fallback)
 """
 
 import argparse
@@ -53,8 +58,8 @@ def run_fetch(output_dir: Path) -> Path:
     return stories_path
 
 
-def run_script(stories_path: Path, output_dir: Path) -> Path:
-    logger.info("=== Phase 2: Script Generation ===")
+def run_script(stories_path: Path, output_dir: Path, fmt: str = "breaking") -> Path:
+    logger.info(f"=== Phase 2: Script Generation (format={fmt!r}) ===")
 
     if not config.ANTHROPIC_API_KEY:
         logger.error("ANTHROPIC_API_KEY not set. Cannot generate script.")
@@ -64,16 +69,17 @@ def run_script(stories_path: Path, output_dir: Path) -> Path:
         data = json.load(f)
     stories = data["stories"]
 
-    script = generate_script(stories, api_key=config.ANTHROPIC_API_KEY)
+    script = generate_script(stories, api_key=config.ANTHROPIC_API_KEY, fmt=fmt)
 
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M")
-    script_path = output_dir / f"script_{timestamp}.json"
+    script_path = output_dir / f"script_{fmt}_{timestamp}.json"
     save_script(script, str(script_path))
 
-    text_path = output_dir / f"script_{timestamp}.txt"
+    text_path = output_dir / f"script_{fmt}_{timestamp}.txt"
     text_path.write_text(script_to_text(script))
 
-    logger.info(f"Script: '{script.get('episode_title')}'")
+    title = script.get("title") or script.get("episode_title", "")
+    logger.info(f"Script: '{title}'")
     logger.info(f"JSON: {script_path}")
     logger.info(f"Text: {text_path}")
     return script_path
@@ -176,6 +182,13 @@ def main():
     parser.add_argument("--from-script", type=Path)
     parser.add_argument("--no-upload", action="store_true")
     parser.add_argument("--no-visuals", action="store_true", help="Skip DALL-E, use fallback images")
+    parser.add_argument(
+        "--format",
+        dest="script_format",
+        default="breaking",
+        choices=["short", "breaking", "weekly_brief", "deep_dive", "tool_spotlight"],
+        help="Video format for script generation (default: breaking)",
+    )
     args = parser.parse_args()
 
     output_dir = config.OUTPUT_DIR
@@ -189,7 +202,7 @@ def main():
     if args.script_only:
         sp = args.from_stories or _latest_file(output_dir, "stories_*.json")
         logger.info(f"Using stories: {sp}")
-        run_script(sp, output_dir)
+        run_script(sp, output_dir, fmt=args.script_format)
         return
 
     # --- Video-only (from existing script) ---
@@ -216,7 +229,7 @@ def main():
     if args.from_stories:
         stories_path = args.from_stories
 
-    script_path = run_script(stories_path, output_dir)
+    script_path = run_script(stories_path, output_dir, fmt=args.script_format)
 
     if args.from_script:
         script_path = args.from_script
